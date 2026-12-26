@@ -1,0 +1,36 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "belajar-arab-ai",
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "belajar.kursuskuba.com",
+      "custom_domain": true
+    }
+  ],
+  "main": "vinext/server/fetch-handler",
+  "compatibility_date": "2026-12-26",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "run_worker_first": [
+      "/*",
+      "!/_next/static/*",
+      "!/*/_next/static/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "belajar-arab-db",
+      "database_id": "0e433baa-cf21-4551-bb78-f8de232cf223"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

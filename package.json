@@ -1,0 +1,35 @@
+{
+  "name": "belajar-arab-ai",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite dev --port 3000",
+    "build": "vite build",
+    "start": "vite preview",
+    "deploy": "vite build && wrangler deploy",
+    "test": "node tests/run.cjs"
+  },
+  "dependencies": {
+    "@vinext/cloudflare": "^1.5.1",
+    "lucide-react": "^0.564.0",
+    "next": "^15.5.29",
+    "react": "^19",
+    "react-dom": "^19",
+    "react-server-dom-webpack": "^19.3.1",
+    "vinext": "^1.4.9"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.72.4",
+    "@tailwindcss/postcss": "^4.2.0",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@vitejs/plugin-rsc": "^0.5.41",
+    "tailwindcss": "^4.2.0",
+    "typescript": "^5",
+    "vite": "^8.4.6",
+    "wrangler": "^4.177.0"
+  },
+  "type": "module"
+}

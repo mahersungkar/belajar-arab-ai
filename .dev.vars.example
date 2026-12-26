@@ -1,0 +1,8 @@
+# Opsional: salin file ini menjadi .dev.vars untuk pengembangan lokal.
+# Tanpa konfigurasi ini, aplikasi menggunakan latihan terpandu dan akun demo lokal.
+# Isi nilai sendiri di .dev.vars, jangan di file contoh yang masuk GitHub.
+
+# OPENAI_API_KEY=
+# OPENAI_MODEL=gpt-4o-mini
+# SESSION_SECRET=
+# ADMIN_PASSWORD=

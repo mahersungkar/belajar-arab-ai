@@ -1,0 +1,208 @@
+import type { SpeakingTopic } from './types'
+
+export const ADVANCED_TOPICS: SpeakingTopic[] = [
+  {
+    id: 'umrah-makkah',
+    category: 'umrah',
+    level: 'B1',
+    title: 'Perjalanan Umrah ke Makkah & Madinah',
+    arabPrompt: 'تَحَدَّثْ عَنْ رِحْلَةِ عُمْرَةٍ تَتَمَنَّاهَا وَمَاذَا تُرِيدُ أَنْ تَفْعَلَ هُنَاكَ.',
+    latinPrompt: 'Tahaddats ‘an rihlati ‘umratin tatamannaahaa wa maadzaa turiidu an taf‘ala hunaaka.',
+    idPrompt: 'Bayangkan kamu bersiap berangkat umrah. Ceritakan apa yang paling ingin kamu lakukan.',
+    durationSeconds: 60,
+    hints: [
+      { arab: 'أَتَمَنَّى أَنْ أَزُورَ', latin: 'atamannaa an azuura', arti: 'berharap mengunjungi' },
+      { arab: 'الْمَسْجِدُ النَّبَوِيُّ', latin: 'al-masjidun-nabawiy', arti: 'Masjid Nabawi' },
+      { arab: 'أَدْعُو لِوَالِدَيَّ', latin: 'ad‘uu liwaalidayya', arti: 'berdoa untuk orang tua' },
+    ],
+    sampleTranscript:
+      'أَتَمَنَّى أَنْ أَزُورَ مَكَّةَ وَالْمَدِينَةَ فِي السَّنَةِ الْقَادِمَةِ إِنْ شَاءَ اللَّهُ. أُرِيدُ أَنْ أُؤَدِّيَ الْعُمْرَةَ وَأُصَلِّيَ فِي الْمَسْجِدِ الْحَرَامِ وَأَتَحَدَّثَ بِالْعَرَبِيَّةِ مَعَ النَّاسِ هُنَاكَ.',
+  },
+  {
+    id: 'kesehatan-klinik',
+    category: 'sehari-hari',
+    level: 'B1',
+    title: 'Konsultasi Singkat di Klinik',
+    arabPrompt: 'صِفْ لِلطَّبِيبِ مَا تَشْعُرُ بِهِ عِنْدَمَا تُصَابُ بِصُدَاعٍ أَوْ زُكَامٍ.',
+    latinPrompt: 'Shif lith-thabiibi maa tasy‘uru bihi ‘indamaa tushaabu bishudaa‘in aw zukaam.',
+    idPrompt: 'Jelaskan keluhan kesehatanmu, sudah berapa hari terasa, dan tanyakan saran dokter.',
+    durationSeconds: 60,
+    hints: [
+      { arab: 'أَشْعُرُ بِتَعَبٍ', latin: 'asy‘uru bita‘abin', arti: 'saya merasa lelah' },
+      { arab: 'مُنْذُ يَوْمَيْنِ', latin: 'mundzu yawmayn', arti: 'sejak dua hari lalu' },
+      { arab: 'مَا الدَّوَاءُ الْمُنَاسِبُ؟', latin: 'mad-dawaa’ul-munaasib?', arti: 'apa obat yang sesuai?' },
+    ],
+    sampleTranscript:
+      'مَرْحَبًا يَا دُكْتُور، أَشْعُرُ بِصُدَاعٍ خَفِيفٍ وَأَلَمٍ فِي الْحَلْقِ مُنْذُ يَوْمَيْنِ. أَظُنُّ أَنَّنِي لَمْ أَنَمْ جَيِّدًا. مَا النَّصِيحَةُ وَالدَّوَاءُ الْمُنَاسِبُ لِي؟',
+  },
+  {
+    id: 'belajar-arab',
+    category: 'akademik',
+    level: 'B1',
+    title: 'Mengapa Bahasa Arab Penting?',
+    arabPrompt: 'لِمَاذَا تَعَلُّمُ اللُّغَةِ الْعَرَبِيَّةِ مُهِمٌّ فِي حَيَاتِكَ؟',
+    latinPrompt: 'Limaadzaa ta‘allumul-lughatil-‘arabiyyati muhimmun fii hayaatika?',
+    idPrompt: 'Sampaikan 2–3 alasan mengapa bahasa Arab bermanfaat untuk ibadah, ilmu, atau karier.',
+    durationSeconds: 60,
+    hints: [
+      { arab: 'مِنْ جِهَةٍ أُخْرَى', latin: 'min jihatin ukhraa', arti: 'di sisi lain' },
+      { arab: 'فَهْمُ الْقُرْآنِ', latin: 'fahmul-qur’aan', arti: 'memahami Al-Qur’an' },
+      { arab: 'مُسْتَقْبَلِي', latin: 'mustaqbalii', arti: 'masa depanku' },
+    ],
+    sampleTranscript:
+      'تَعَلُّمُ اللُّغَةِ الْعَرَبِيَّةِ مُهِمٌّ جِدًّا لِأَنَّهَا لُغَةُ الْقُرْآنِ. أَوَّلًا تُسَاعِدُنِي عَلَى فَهْمِ الصَّلَاةِ بِخُشُوعٍ، وَمِنْ جِهَةٍ أُخْرَى تَفْتَحُ لِي فُرَصًا جَدِيدَةً فِي الدِّرَاسَةِ وَالْعَمَلِ.',
+  },
+  {
+    id: 'pengalaman-liburan',
+    category: 'sehari-hari',
+    level: 'B1',
+    title: 'Cerita Pengalaman Masa Lalu',
+    arabPrompt: 'تَحَدَّثْ عَنْ أَجْمَلِ رِحْلَةٍ أَوْ تَجْرِبَةٍ مَرَرْتَ بِهَا فِي الْعَامِ الْمَاضِي.',
+    latinPrompt: 'Tahaddats ‘an ajmali rihlatin aw tajribatin mararta bihaa fil-‘aamil-maadhiy.',
+    idPrompt: 'Gunakan kata kerja lampau (fi’il madhi) untuk menceritakan pengalaman berkesanmu.',
+    durationSeconds: 60,
+    hints: [
+      { arab: 'فِي السَّنَةِ الْمَاضِيَةِ', latin: 'fis-sanatil-maadhiyah', arti: 'tahun lalu' },
+      { arab: 'اِسْتَمْتَعْتُ كَثِيرًا', latin: 'istamta‘tu katsiiran', arti: 'sangat menikmati' },
+      { arab: 'تَجْرِبَةٌ لَا تُنْسَى', latin: 'tajribatun laa tunsaa', arti: 'pengalaman tak terlupakan' },
+    ],
+    sampleTranscript:
+      'فِي السَّنَةِ الْمَاضِيَةِ سَافَرْتُ مَعَ أُسْرَتِي إِلَى مَدِينَةِ يُوجْيَاكَرْتَا. زُرْنَا أَمَاكِنَ تَارِيخِيَّةً وَتَنَاوَلْنَا طَعَامًا تَقْلِيدِيًّا، وَكَانَتْ تَجْرِبَةً رَائِعَةً لَا تُنْسَى.',
+  },
+  {
+    id: 'wawancara-kerja',
+    category: 'bisnis',
+    level: 'B2',
+    title: 'Wawancara Kerja & Kekuatan Diri',
+    arabPrompt: 'مَا هِيَ أَهَمُّ نُقْطَةِ قُوَّةٍ لَدَيْكَ فِي الْعَمَلِ أَوِ الدِّرَاسَةِ؟',
+    latinPrompt: 'Maa hiya ahammu nuqthati quwwatin ladayka fil-‘amali awid-diraasah?',
+    idPrompt: 'Jawab layaknya wawancara profesional: sebutkan kelebihanmu dan satu contoh nyata.',
+    durationSeconds: 60,
+    hints: [
+      { arab: 'الْعَمَلُ الْجَمَاعِيُّ', latin: 'al-‘amalul-jamaa‘iy', arti: 'kerja sama tim' },
+      { arab: 'تَنْظِيمُ الْوَقْتِ', latin: 'tanzhiimul-waqt', arti: 'manajemen waktu' },
+      { arab: 'عَلَى سَبِيلِ الْمِثَالِ', latin: '‘alaa sabiilil-mitsaal', arti: 'sebagai contoh' },
+    ],
+    sampleTranscript:
+      'أَهَمُّ نُقْطَةِ قُوَّةٍ لَدَيَّ هِيَ تَنْظِيمُ الْوَقْتِ وَالْعَمَلُ الْجَمَاعِيُّ. عَلَى سَبِيلِ الْمِثَالِ، فِي الْمَشْرُوعِ السَّابِقِ قُمْتُ بِتَقْسِيمِ الْمَهَامِّ حَتَّى أَنْجَزْنَا الْعَمَلَ قَبْلَ الْمَوْعِدِ بِنَجَاحٍ.',
+  },
+  {
+    id: 'teknologi-adab',
+    category: 'sehari-hari',
+    level: 'B2',
+    title: 'Teknologi AI & Adab Digital',
+    arabPrompt: 'كَيْفَ نَسْتَفِيدُ مِنَ التِّقْنِيَةِ الْحَدِيثَةِ دُونَ أَنْ نُضَيِّعَ وَقْتَنَا؟',
+    latinPrompt: 'Kayfa nastafiidu minat-tiqniyyatil-hadiitsati duuna an nudhayyi‘a waqtanaa?',
+    idPrompt: 'Uraikan pandanganmu tentang memanfaatkan teknologi secara seimbang dan produktif.',
+    durationSeconds: 60,
+    hints: [
+      { arab: 'التِّقْنِيَةُ الْحَدِيثَةُ', latin: 'at-tiqniyyatul-hadiitsah', arti: 'teknologi modern' },
+      { arab: 'بِشَكْلٍ مُتَوَازِنٍ', latin: 'bisyaklin mutawaazin', arti: 'secara seimbang' },
+      { arab: 'أَدَاةٌ لِلتَّعَلُّمِ', latin: 'adaatun lit-ta‘allum', arti: 'sarana belajar' },
+    ],
+    sampleTranscript:
+      'التِّقْنِيَةُ الْحَدِيثَةُ أَدَاةٌ رَائِعَةٌ لِلتَّعَلُّمِ إِذَا اسْتَخْدَمْنَاهَا بِشَكْلٍ مُتَوَازِنٍ. يَنْبَغِي أَنْ نُحَدِّدَ أَوْقَاتًا لِلْعَمَلِ وَأَوْقَاتًا لِلرَّاحَةِ مَعَ الْأُسْرَةِ.',
+  },
+  {
+    id: 'budaya-tamu',
+    category: 'taaruf',
+    level: 'B2',
+    title: 'Adab Menjamu Tamu & Budaya Arab',
+    arabPrompt: 'تَحَدَّثْ عَنْ قِيمَةِ إِكْرَامِ الضَّيْفِ وَكَيْفَ تُقَوِّي الْعَلَاقَاتِ الِاجْتِمَاعِيَّةَ.',
+    latinPrompt: 'Tahaddats ‘an qiimati ikraamidh-dhayfi wa kayfa tuqawwil-‘alaaqaatil-ijtimaa‘iyyah.',
+    idPrompt: 'Bandingkan adab memuliakan tamu dalam tradisi Arab dan Indonesia.',
+    durationSeconds: 60,
+    hints: [
+      { arab: 'إِكْرَامُ الضَّيْفِ', latin: 'ikraamudh-dhayf', arti: 'memuliakan tamu' },
+      { arab: 'حُسْنُ الِاسْتِقْبَالِ', latin: 'husnul-istiqbaal', arti: 'sambutan hangat' },
+      { arab: 'صِلَةُ الرَّحِمِ', latin: 'shilatur-rahim', arti: 'silaturahmi' },
+    ],
+    sampleTranscript:
+      'يُعَدُّ إِكْرَامُ الضَّيْفِ مِنْ أَجْمَلِ الْقِيَمِ الْمُشْتَرَكَةِ بَيْنَ الثَّقَافَةِ الْعَرَبِيَّةِ وَالإِنْدُونِيسِيَّةِ. فَحُسْنُ الِاسْتِقْبَالِ وَالِابْتِسَامَةُ يَزْرَعَانِ الْمَحَبَّةَ فِي الْقُلُوبِ.',
+  },
+  {
+    id: 'opini-pendidikan',
+    category: 'akademik',
+    level: 'B2',
+    title: 'Menyampaikan Opini & Argumen',
+    arabPrompt: 'أَيُّهُمَا أَفْضَلُ فِي رَأْيِكَ: التَّعْلِيمُ الْحُضُورِيُّ أَمِ التَّعْلِيمُ عَنْ بُعْدٍ؟',
+    latinPrompt: 'Ayyuhumaa afdhalu fii ra’yika: at-ta‘liimul-hudhuuriyyu amit-ta‘liimu ‘an bu‘d?',
+    idPrompt: 'Susun argumen pro-kontra dan berikan kesimpulan yang objektif.',
+    durationSeconds: 60,
+    hints: [
+      { arab: 'مِنْ وِجْهَةِ نَظَرِي', latin: 'min wijhati nazharii', arti: 'dari sudut pandangku' },
+      { arab: 'عَلَى الرَّغْمِ مِنْ', latin: '‘alar-raghmi min', arti: 'meskipun' },
+      { arab: 'الْجَمْعُ بَيْنَهُمَا', latin: 'al-jam‘u baynahumaa', arti: 'menggabungkan keduanya' },
+    ],
+    sampleTranscript:
+      'مِنْ وِجْهَةِ نَظَرِي، التَّعْلِيمُ عَنْ بُعْدٍ يُوَفِّرُ مَرُونَةً عَالِيَةً، وَلَكِنَّ الْفَصْلَ الْحُضُورِيَّ يَبْقَى أَقْوَى فِي التَّفَاعُلِ. لِذَلِكَ فَإِنَّ الْجَمْعَ بَيْنَهُمَا هُوَ الْحَلُّ الْأَمْثَلُ.',
+  },
+  {
+    id: 'retorika-balaghah',
+    category: 'akademik',
+    level: 'C1',
+    title: 'Orasi Ilmu & Akhlak Peradaban',
+    arabPrompt: 'أَلْقِ كَلِمَةً بَلِيغَةً حَوْلَ أَثَرِ الْعِلْمِ وَالْأَخْلَاقِ فِي بِنَاءِ الْحَضَارَةِ.',
+    latinPrompt: 'Alqi kalimatan baliighatan hawla atsaril-‘ilmi wal-akhlaaqi fii binaa’il-hadhaarah.',
+    idPrompt: 'Sampaikan orasi singkat dengan gaya bahasa Arab tinggi tentang peran ilmu dan akhlak.',
+    durationSeconds: 60,
+    hints: [
+      { arab: 'رَكِيزَةُ النَّهْضَةِ', latin: 'rakiizatun-nahdhah', arti: 'pilar kebangkitan' },
+      { arab: 'لَا يَنْفَكُّ عَنِ الْأَخْلَاقِ', latin: 'laa yanfakku ‘anil-akhlaaq', arti: 'tak lepas dari akhlak' },
+      { arab: 'مُجْتَمَعٌ مُزْدَهِرٌ', latin: 'mujtama‘un muzdahir', arti: 'masyarakat makmur' },
+    ],
+    sampleTranscript:
+      'إِنَّ الْعِلْمَ هُوَ رَكِيزَةُ النَّهْضَةِ وَنُورُ الْعُقُولِ، وَلَكِنَّهُ لَا يَنْفَكُّ عَنِ الْأَخْلَاقِ الْكَرِيمَةِ. فَالْعِلْمُ الْمَقْرُونُ بِالْحِكْمَةِ يَبْنِي مُجْتَمَعًا عَادِلًا وَمُزْدَهِرًا.',
+  },
+  {
+    id: 'diskusi-turats',
+    category: 'akademik',
+    level: 'C1',
+    title: 'Merangkum Buku & Kitab Ilmiah',
+    arabPrompt: 'لَخِّصْ فِكْرَةَ كِتَابٍ أَوْ مَقَالٍ قَرَأْتَهُ مُؤَخَّرًا وَأَبْرِزْ أَهَمَّ فَوَائِدِهِ.',
+    latinPrompt: 'Lakhkhish fikrata kitaabin aw maqaalin qara’tahu mu’akhkharan wa abriz ahammu fawaa’idihi.',
+    idPrompt: 'Rangkum inti buku atau kitab favoritmu secara terstruktur dan sampaikan manfaatnya.',
+    durationSeconds: 60,
+    hints: [
+      { arab: 'يَتَمَحْوَرُ حَوْلَ', latin: 'yatamahwaru hawla', arti: 'berpusat pada tema' },
+      { arab: 'الْخُلَاصَةُ الْعَمَلِيَّةُ', latin: 'al-khulaashatul-‘amaliyyah', arti: 'kesimpulan praktis' },
+      { arab: 'يُثْرِي الْفِكْرَ', latin: 'yutsriil-fikr', arti: 'memperkaya pemikiran' },
+    ],
+    sampleTranscript:
+      'قَرَأْتُ مُؤَخَّرًا كِتَابًا يَتَمَحْوَرُ حَوْلَ بِنَاءِ الْعَادَاتِ الْيَوْمِيَّةِ. وَمِنْ أَهَمِّ فَوَائِدِهِ أَنَّ الِاسْتِمْرَارَ فِي خُطْوَةٍ بَسِيطَةٍ كُلَّ يَوْمٍ يُحْدِثُ تَحَوُّلًا كَبِيرًا.',
+  },
+  {
+    id: 'kepemimpinan-amanah',
+    category: 'bisnis',
+    level: 'C1',
+    title: 'Etika Kepemimpinan & Amanah',
+    arabPrompt: 'مَا الصِّفَاتُ الْجَوْهَرِيَّةُ لِلْقَائِدِ النَّاجِحِ فِي الْمُؤَسَّسَاتِ الْحَدِيثَةِ؟',
+    latinPrompt: 'Mash-shifaatul-jawhariyyatu lil-qaa’idin-naajihi fil-mu’assasaatil-hadiitsah?',
+    idPrompt: 'Bahas sifat pemimpin berintegritas: visi, musyawarah, keadilan, dan tanggung jawab.',
+    durationSeconds: 60,
+    hints: [
+      { arab: 'الرُّؤْيَةُ الِاسْتِرَاتِيجِيَّةُ', latin: 'ar-ru’yatul-istiraatiijiyyah', arti: 'visi strategis' },
+      { arab: 'مَبْدَأُ الشُّورَى', latin: 'mabda’usy-syuuraa', arti: 'prinsip musyawarah' },
+      { arab: 'تَحَمُّلُ الْمَسْؤُولِيَّةِ', latin: 'tahammulul-mas’uuliyyah', arti: 'tanggung jawab' },
+    ],
+    sampleTranscript:
+      'الْقَائِدُ النَّاجِحُ يَجْمَعُ بَيْنَ الرُّؤْيَةِ الْوَاضِحَةِ وَالتَّوَاضُعِ فِي الِاسْتِمَاعِ. وَعِنْدَمَا يُطَبِّقُ مَبْدَأَ الشُّورَى وَالْعَدْلِ، تَتَعَزَّزُ الثِّقَةُ وَيَتَحَقَّقُ الْإِنْجَازُ الْمُشْتَرَكُ.',
+  },
+  {
+    id: 'presentasi-konferensi',
+    category: 'akademik',
+    level: 'C1',
+    title: 'Presentasi Forum Ilmiah Internasional',
+    arabPrompt: 'قَدِّمْ خُلَاصَةَ مَشْرُوعٍ أَوْ دِرَاسَةٍ حَوْلَ تَعْلِيمِ اللُّغَاتِ بِالذَّكَاءِ الِاصْطِنَاعِيِّ.',
+    latinPrompt: 'Qaddim khulaashata masyruu‘in aw diraasatin hawla ta‘liimil-lughaat bidz-dzakaa’il-ishthinaa‘iy.',
+    idPrompt: 'Sampaikan pembukaan, temuan utama, dan rekomendasi layaknya pembicara seminar.',
+    durationSeconds: 60,
+    hints: [
+      { arab: 'تَنَاوَلَتِ الدِّرَاسَةُ', latin: 'tanaawalatid-diraasah', arti: 'studi ini membahas' },
+      { arab: 'الْوَعْيُ الصَّوْتِيُّ', latin: 'al-wa‘yush-shawtiy', arti: 'kesadaran pelafalan' },
+      { arab: 'أُوصِي بِتَطْوِيرِ', latin: 'uushii bitathwiiri', arti: 'merekomendasikan pengembangan' },
+    ],
+    sampleTranscript:
+      'تَنَاوَلَتْ دِرَاسَتُنَا أَثَرَ التَّدْرِيبِ الْيَوْمِيِّ عَبْرَ الذَّكَاءِ الِاصْطِنَاعِيِّ فِي رَفْعِ طَلَاقَةِ الْمُتَعَلِّمِينَ. وَأَوْصَيْنَا بِدَمْجِ الْمُحَادَثَةِ الصَّوْتِيَّةِ الْمُوَجَّهَةِ ضِمْنَ الْمَنَاهِجِ التَّعْلِيمِيَّةِ.',
+  },
+]
