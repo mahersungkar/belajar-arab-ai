@@ -1,0 +1,17 @@
+name: Cek
+on: [push, pull_request]
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npx tsc --noEmit
+      - run: node tests/interview.cjs
+      - run: node tests/conversation.cjs

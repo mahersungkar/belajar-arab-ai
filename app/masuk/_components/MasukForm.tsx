@@ -39,7 +39,7 @@ export default function MasukForm({ initialTab = 'siswa' }: MasukFormProps) {
 
   return (
     <div className="flex min-h-dvh items-center justify-center bg-[#050609] sm:p-4">
-      <div className="kuba-phone flex min-h-dvh w-full max-w-[410px] flex-col overflow-y-auto bg-[radial-gradient(ellipse_at_50%_-8%,rgba(201,149,82,0.16),transparent_48%)] px-6 pb-10 pt-5 sm:min-h-0 sm:h-[min(860px,calc(100dvh-2rem))] sm:rounded-[44px] sm:border-[8px] sm:border-[#1c202c] sm:shadow-[0_28px_80px_rgba(0,0,0,0.85)]">
+      <div className="kuba-phone flex min-h-dvh w-full max-w-[410px] flex-col overflow-y-auto bg-[radial-gradient(ellipse_at_50%_-8%,rgba(201,149,82,0.16),transparent_48%)] px-6 pb-10 pt-[max(1.25rem,env(safe-area-inset-top))] sm:min-h-0 sm:h-[min(860px,calc(100dvh-2rem))] sm:rounded-[44px] sm:border-[8px] sm:border-[#1c202c] sm:shadow-[0_28px_80px_rgba(0,0,0,0.85)]">
         <div className="flex items-center justify-between">
           <Link
             href="/"

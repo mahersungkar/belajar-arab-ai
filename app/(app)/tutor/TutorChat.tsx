@@ -145,7 +145,7 @@ export default function TutorChat({
             type="button"
             onClick={() => { call.pauseAudio(); setShowPath((v) => !v) }}
             aria-label="Lihat jalur skenario A1 sampai C1"
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
+            className={`inline-flex items-center min-h-11 gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
               showPath
                 ? 'border-white bg-white text-[#0b0d12]'
                 : 'border-white/10 bg-white/[0.08] text-[#d1d5db] hover:bg-white/15'
@@ -162,7 +162,7 @@ export default function TutorChat({
               setMode((m) => (m === 'call' ? 'chat' : 'call'))
             }}
             aria-label={mode === 'call' ? 'Pindah ke Chat Teks' : 'Pindah ke Panggilan'}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.08] text-[#d1d5db] transition hover:bg-white/15"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.08] text-[#d1d5db] transition hover:bg-white/15"
           >
             {mode === 'call' ? <MessageCircle size={16} /> : <PhoneCall size={16} />}
           </button>
@@ -170,7 +170,7 @@ export default function TutorChat({
           <Link
             href="/profil"
             aria-label="Riwayat panggilan"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.08] text-[#d1d5db] transition hover:bg-white/15"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.08] text-[#d1d5db] transition hover:bg-white/15"
           >
             <History size={16} />
           </Link>

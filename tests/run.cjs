@@ -1,3 +1,11 @@
 require('./learning-flow.test.cjs')
 require('./speech-avatar.test.cjs')
 require('./progress.test.cjs')
+require('./continuous-units.test.cjs')
+
+require('./interview-api.test.cjs')
+require('./voice-api.test.cjs')
+require('./voice-prompts.cjs')
+require('./check-audio.cjs')
+require('./dialogue-api.test.cjs')
+require('./conversation.cjs')

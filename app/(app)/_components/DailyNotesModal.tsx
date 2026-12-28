@@ -3,7 +3,8 @@ import { useEffect } from 'react'
 import { BookOpen, CheckCircle2, Headphones, Sparkles, Target, Volume2, X } from 'lucide-react'
 import { CURRICULUM_SESSION_COUNT, DAILY_TIPS } from '@/lib/arabic/data'
 import { getCurriculumSessions } from '@/lib/arabic/curriculum'
-import { speakArabic, stopArabicSpeech } from '@/lib/arabic/tts'
+import { speakArabic } from '@/lib/arabic/tts'
+import { playCardAudio, stopCardAudio } from '@/lib/arabic/cardAudio'
 import { LEVEL_LABELS, type SpeakingTopic } from '@/lib/arabic/types'
 
 interface DailyNotesModalProps {
@@ -15,7 +16,7 @@ export default function DailyNotesModal({ topic, onClose }: DailyNotesModalProps
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') onClose() }
     document.addEventListener('keydown', onKey)
-    return () => { document.removeEventListener('keydown', onKey); stopArabicSpeech() }
+    return () => { document.removeEventListener('keydown', onKey); stopCardAudio() }
   }, [onClose])
   const levelInfo = LEVEL_LABELS[topic.level]
   const sessions = getCurriculumSessions(topic)
@@ -62,7 +63,7 @@ export default function DailyNotesModal({ topic, onClose }: DailyNotesModalProps
             </p>
             <button
               type="button"
-              onClick={() => speakArabic(topic.arabPrompt)}
+              onClick={() => playCardAudio(topic)}
               aria-label="Dengar kalimat Arab"
               className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#c99552]/20 text-[#e3b86b]"
             >
@@ -82,7 +83,7 @@ export default function DailyNotesModal({ topic, onClose }: DailyNotesModalProps
               <button
                 key={hint.arab}
                 type="button"
-                onClick={() => speakArabic(hint.arab)}
+                onClick={() => {stopCardAudio();speakArabic(hint.arab)}}
                 className="flex w-full items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-left transition hover:border-[#c99552]/50"
               >
                 <div className="min-w-0">

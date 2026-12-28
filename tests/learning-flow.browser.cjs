@@ -15,14 +15,16 @@ async function main() {
     const base = process.env.TEST_BASE_URL || 'http://127.0.0.1:3000'
     const goto = url => page.goto(base + url, { waitUntil: 'networkidle' })
     await goto('/')
-    await page.locator('#unit-A1 > div > a').first().click()
+    assert.equal(await page.locator('article[data-unit]').count(),110)
+    assert.equal(await page.locator('article [data-activity]').count(),660)
+    await page.locator('#unit-A1 article [data-activity="4"]').first().click()
     await page.getByRole('log').waitFor()
     assert.ok(page.url().includes('lesson-taaruf-diri'))
     assert.ok((await page.getByRole('log').innerText()).includes('مَا اسْمُكَ'))
     console.log('PASS: Unit 1 click opens the tutor and its opening question')
 
     await goto('/')
-    await page.locator('#unit-A1 a').filter({ hasText: 'Film Apa yang Kamu Suka?' }).first().click()
+    await page.locator('#unit-A1 article').filter({ hasText: 'Film Apa yang Kamu Suka?' }).locator('[data-activity="4"]').click()
     await page.getByRole('heading', { name: 'Film Apa yang Kamu Suka?', exact: true }).waitFor()
     assert.ok((await page.getByRole('log').innerText()).includes('Jenis film apa yang kamu suka?'))
     const answers = ['أُحِبُّ أَفْلَامَ الْمُغَامَرَاتِ.', 'فِلْمِي الْمُفَضَّلُ هُوَ الْأَسَدُ الْمَلِكُ.', 'أُشَاهِدُ الْأَفْلَامَ مَعَ أُسْرَتِي.']
@@ -43,11 +45,11 @@ async function main() {
     console.log('PASS: Film lesson, three replies, saved completion and next lesson')
 
     await goto('/')
-    await page.locator('#unit-A1').getByText('Percakapan selesai', { exact: true }).waitFor()
+    await page.locator('#unit-A1 article').filter({hasText:'Film Apa yang Kamu Suka?'}).getByText(/^Percakapan selesai/).waitFor()
     for (const level of ['A2', 'B1', 'B2', 'C1']) {
       await goto('/')
       await page.getByRole('button', { name: level, exact: true }).click()
-      await page.locator(`#unit-${level} > div > a`).first().click()
+      await page.locator(`#unit-${level} article [data-activity="4"]`).first().click()
       await page.getByRole('log').waitFor()
       assert.ok((await page.locator('main').innerText()).includes(`LEVEL ${level}`))
     }

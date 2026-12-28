@@ -82,7 +82,7 @@ export default function ExamHub({ initialLevel, onStart, onDemo }: ExamHubProps)
             key={lvl}
             type="button"
             onClick={() => setLevelFilter(lvl)}
-            className={`shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-bold transition ${
+            className={`min-h-10 shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
               levelFilter === lvl
                 ? 'bg-white text-[#0b0d12]'
                 : 'border border-white/10 bg-white/[0.04] text-[#8d95a5] hover:text-white'
@@ -106,10 +106,9 @@ export default function ExamHub({ initialLevel, onStart, onDemo }: ExamHubProps)
           </p>
         </div>
 
-        <AcademyPortrait
-          variant="examiner-speak"
-          className="pointer-events-none absolute bottom-12 right-1 h-40 w-36 opacity-95"
-        />
+        <div className="pointer-events-none absolute right-2 top-12 opacity-95">
+          <AcademyPortrait variant="examiner-speak" className="h-32 w-28" />
+        </div>
 
         <div className="relative z-10 mt-6 space-y-2">
           <button
@@ -122,7 +121,7 @@ export default function ExamHub({ initialLevel, onStart, onDemo }: ExamHubProps)
           <button
             type="button"
             onClick={() => onDemo(featuredTrack)}
-            className="flex w-full items-center justify-center gap-1.5 py-1 text-[11px] font-semibold text-[#969eae] transition hover:text-[#38bdf8]"
+            className="flex w-full items-center justify-center gap-1.5 min-h-10 py-1 text-xs font-semibold text-[#969eae] transition hover:text-[#38bdf8]"
           >
             <Sparkles size={12} /> Coba simulasi demo tanpa mikrofon
           </button>
@@ -179,7 +178,7 @@ export default function ExamHub({ initialLevel, onStart, onDemo }: ExamHubProps)
                   <button
                     type="button"
                     onClick={() => setExpandedId(isOpen ? null : track.id)}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#cbd2df] hover:text-white"
+                    className="-my-2 inline-flex items-center gap-1 py-2.5 text-xs font-semibold text-[#cbd2df] hover:text-white"
                   >
                     <ChevronDown
                       size={13}
@@ -190,7 +189,7 @@ export default function ExamHub({ initialLevel, onStart, onDemo }: ExamHubProps)
                   <button
                     type="button"
                     onClick={() => onDemo(track)}
-                    className="text-[11px] font-semibold text-[#969eae] transition hover:text-white"
+                    className="-my-2 px-1 py-2.5 text-xs font-semibold text-[#969eae] transition hover:text-white"
                   >
                     Demo
                   </button>

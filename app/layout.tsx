@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: 'Belajar bahasa Arab bersama KUBA: program terarah, pengajar berpengalaman, dan latihan AI interaktif.',
   metadataBase: new URL('https://kursuskuba.com'),
 }
-export const viewport: Viewport = { themeColor: '#17694b', width: 'device-width', initialScale: 1 }
+export const viewport: Viewport = { themeColor: '#090a0f', width: 'device-width', initialScale: 1, viewportFit: 'cover' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
