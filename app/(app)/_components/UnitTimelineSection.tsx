@@ -110,15 +110,15 @@ export default function UnitTimelineSection({
             aria-labelledby={`heading-${topic.id}`}
             className="scroll-mt-24 border-b border-white/10 pb-7 [content-visibility:auto] [contain-intrinsic-size:auto_790px]"
           >
-            <div className="relative isolate flex min-h-[230px] items-center overflow-hidden rounded-3xl border border-[#875e31] bg-[#25170b] p-4 sm:min-h-[290px] sm:p-7">
+            <div className="relative isolate overflow-hidden rounded-3xl border border-[#875e31] bg-[#25170b] sm:flex sm:min-h-[290px] sm:items-center sm:p-7">
               <img
                 loading={number === 1 ? 'eager' : 'lazy'}
                 src={`/kuba-extra/cast/${['rasyid', 'faris', 'maryam'][(number - 1) % 3]}-card.jpg`}
                 alt=""
-                className="pointer-events-none absolute right-0 top-0 -z-20 h-full w-[52%] object-cover sm:w-[56%] object-[50%_24%]"
+                className="pointer-events-none aspect-[6/5] w-full object-cover object-[50%_24%] sm:absolute sm:right-0 sm:top-0 sm:-z-20 sm:aspect-auto sm:h-full sm:w-[56%]"
               />
-              <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#1d1008] via-[#25170b] via-[52%] to-transparent to-[80%] sm:via-[45%] sm:to-[73%]" />
-              <div className="w-[72%] max-w-[400px] space-y-3 sm:w-[62%]">
+              <div className="pointer-events-none absolute inset-0 -z-10 hidden bg-gradient-to-r from-[#1d1008] via-[#25170b] via-[45%] to-transparent to-[73%] sm:block" />
+              <div className="space-y-3 p-4 sm:w-[62%] sm:max-w-[400px] sm:p-0">
                 <Link
                   prefetch={false}
                   href={lessonHref(topic.id)}
