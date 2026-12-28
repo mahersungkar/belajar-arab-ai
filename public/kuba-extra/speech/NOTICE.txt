@@ -1,0 +1,6 @@
+KUBA · Bahasa Arab fusha
+Suara AI sintetis dari tiny-voca-arabic v2.1 oleh oddadmix, berbasis tiny-voca oleh Muhammed Nazeem.
+https://huggingface.co/oddadmix/tiny-voca-arabic-v2.1
+https://github.com/n4ze3m/tiny-voca
+Rasyid = am6, Faris = sm3, Maryam = a000. Model dan kode sumber berlisensi Apache 2.0.
+KUBA menggunakan teks kurikulum berharakat, aturan pengucapan tambahan dan waktu kata dari model.
