@@ -505,6 +505,72 @@ function setBusy(busy) {
     scrollTo(0, 0)
   }
 }
+// Progress survives leaving the page. Text only: recordings are never stored.
+const saveKey = 'kuba-interview:' + unit.id
+function saveProgress() {
+  if (reviewOnly) return
+  try {
+    if (!answers.some(Boolean)) return localStorage.removeItem(saveKey)
+    localStorage.setItem(
+      saveKey,
+      JSON.stringify({
+        v: 1,
+        tutor: teacher.id,
+        answers: answers.map(
+          (a) => a && { text: a.text, teacher: a.teacher, seconds: a.seconds, source: a.source },
+        ),
+        prompts,
+        pending: activePair,
+        end: pendingEnd,
+      }),
+    )
+  } catch {}
+}
+function clearProgress() {
+  try {
+    localStorage.removeItem(saveKey)
+  } catch {}
+}
+function loadProgress() {
+  try {
+    const data = JSON.parse(localStorage.getItem(saveKey))
+    const isPair = (p) => Array.isArray(p) && p.length >= 2 && p.slice(0, 2).every((v) => typeof v === 'string')
+    if (
+      data?.v === 1 &&
+      data.answers.length >= target &&
+      data.answers.length <= 12 &&
+      data.answers.some(Boolean) &&
+      data.answers.every((a) => !a || typeof a.text === 'string') &&
+      data.prompts.every(isPair) &&
+      data.answers.every((a, i) => !a || data.prompts[i]) &&
+      data.prompts[0][0] === unit.questions[0][0] &&
+      (!data.pending || isPair(data.pending))
+    )
+      return data
+  } catch {}
+  return null
+}
+function start() {
+  const data = loadProgress()
+  if (!data) return showQuestion(0)
+  answers.length = data.answers.length
+  data.answers.forEach((a, i) => (answers[i] = a))
+  prompts.splice(0, prompts.length, ...data.prompts)
+  const saved = tutors.find((t) => t.id === data.tutor)
+  if (saved) setTutor(saved)
+  if (dialogMode) paintHistory()
+  const next = answers.findIndex((a) => !a)
+  if (data.pending && next < 0) {
+    el('session').hidden = false
+    el('results').hidden = true
+    el('unit').textContent = 'Unit ' + unit.n + ' · ' + unit.level
+    el('subject').textContent = unit.title
+    el('progress').max = answers.length
+    return showResponse(data.pending, data.end)
+  }
+  if (next >= 0 && prompts[next]) return showQuestion(next)
+  report()
+}
 function showResponse(pair, end = false) {
   activePair = pair
   pendingEnd = end
@@ -519,6 +585,7 @@ function showResponse(pair, end = false) {
   el('meaning').textContent = pair[1]
   el('settings').open = false
   scrollTo(0, 0)
+  saveProgress()
   listen()
 }
 function rewind() {
@@ -691,6 +758,7 @@ function showQuestion(n, auto = true) {
   statusText('Siap bertanya')
   scrollTo(0, 0)
   motion()
+  saveProgress()
   if (auto) listen()
 }
 function edit(row) {
@@ -911,6 +979,7 @@ function accept() {
 function report() {
   pauseVoice()
   completed = answers.length >= target
+  clearProgress()
   el('session').hidden = true
   el('results').hidden = false
   el('number').textContent = answers.length + ' / ' + answers.length
@@ -943,7 +1012,7 @@ function report() {
           '</small><small>Jawabanmu · ' +
           metrics[i].words +
           ' kata' +
-          (a.url ? ' · ' + a.seconds + ' detik' : ' · ketik') +
+          (a.seconds ? ' · ' + a.seconds + ' detik' : ' · ketik') +
           (a.edited ? ' · disunting' : '') +
           '</small>' +
           ar(a.text, 'mine') +
@@ -1172,7 +1241,7 @@ document.addEventListener(
   },
   true,
 )
-showQuestion(0)
+start()
 window.addEventListener('message', (e) => {
   if (e.source === window.parent && e.origin === location.origin && e.data === 'ask-exit') back()
 })

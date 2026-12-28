@@ -10,7 +10,7 @@ const curriculum = JSON.parse(
     .slice(0, -1),
 )
 const code = new vm.Script(read('review.js') + '\n' + read('interview.js'))
-async function run(unit) {
+async function run(unit, store = new Map(), resume = false) {
   let el = {},
     stopped = false
   const get = (id) =>
@@ -76,6 +76,11 @@ async function run(unit) {
   }
   const ctx = vm.createContext({
     curriculum,
+    localStorage: {
+      getItem: (k) => store.get(k) ?? null,
+      setItem: (k, v) => store.set(k, v),
+      removeItem: (k) => store.delete(k),
+    },
     location: { search: '?topic=' + unit.id, pathname: '/interview.html' },
     document: { getElementById: get, addEventListener() {} },
     window: {
@@ -111,6 +116,11 @@ async function run(unit) {
     scrollTo() {},
   })
   code.runInContext(ctx)
+  if (resume) {
+    assert.equal(get('arab').textContent, unit.questions[1][0])
+    assert.equal(get('number').textContent, '2 / ' + unit.questions.length)
+    return
+  }
   const cast = ['rasyid', 'faris', 'maryam']
   const initial = (unit.n - 1) % 3
   assert.equal(get('teacher').textContent.toLowerCase().split(' ')[0], cast[initial])
@@ -153,7 +163,9 @@ async function run(unit) {
     } else get('manual').onclick()
     get('reply').value = 'أنا من إندونيسيا <script>'
     get('accept').onclick()
+    if (i === 0) await run(unit, new Map(store), true)
   }
+  assert.equal(store.size, 0, 'finished interview clears saved progress')
   assert.equal(get('results').hidden, false)
   assert(!get('results').innerHTML.includes('<script>'))
   assert.equal(get('results').innerHTML.split('<article>').length - 1, unit.questions.length)

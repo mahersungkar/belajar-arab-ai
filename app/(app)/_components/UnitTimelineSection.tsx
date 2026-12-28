@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import InterviewButtons from './InterviewButtons'
 import {
   BookMarked,
   BookOpen,
@@ -144,14 +145,11 @@ export default function UnitTimelineSection({
                     <Volume2 size={16} />
                   </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => onOpenExercise(topic, 6)}
-                  aria-label={`Wawancara 3D Unit ${number}`}
-                  className="inline-flex min-h-11 max-w-full flex-wrap items-center justify-center gap-1.5 rounded-xl bg-[#f3c475] px-3 py-2 text-sm font-bold text-[#211509] hover:bg-[#ffda96]"
-                >
-                  <Play size={15} /> Wawancara 3D
-                </button>
+                <InterviewButtons
+                  topicId={topic.id}
+                  unit={number}
+                  onOpen={() => onOpenExercise(topic, 6)}
+                />
               </div>
               <button
                 type="button"
