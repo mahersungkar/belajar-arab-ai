@@ -37,8 +37,7 @@ export default function InterviewButtons({
     onOpen()
   }
   return (
-    <div className="space-y-1">
-      <p className="text-xs font-bold text-[#ffe8be]">Wawancara 3D</p>
+    <div>
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
