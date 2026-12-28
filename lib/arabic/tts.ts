@@ -70,7 +70,7 @@ export function speakArabic(text: string, options: SpeakOptions = {}): boolean {
   const synth = window.speechSynthesis
   const utterance = new SpeechSynthesisUtterance(clean)
   utterance.lang = 'ar-SA'
-  utterance.rate = Math.max(0.5, Math.min(1.3, options.rate ?? 0.85))
+  utterance.rate = Math.max(0.5, Math.min(1.3, options.rate ?? 0.95))
   utterance.pitch = options.pitch ?? 1
   let voiceTimer: ReturnType<typeof setTimeout> | undefined
   let startTimer: ReturnType<typeof setTimeout> | undefined
@@ -97,11 +97,16 @@ export function speakArabic(text: string, options: SpeakOptions = {}): boolean {
     clearTimeout(voiceTimer)
     synth.removeEventListener?.('voiceschanged', submit)
     const voices = synth.getVoices()
-    const arabicVoices = voices.filter((voice) => voice.lang.toLowerCase().startsWith('ar'))
-    const voiceNames = options.gender === 'female' ? /salma|hoda|laila|zeina/i : /hamed|maged|tarik|naayf/i
-    const voice = arabicVoices.find((item) => voiceNames.test(item.name))
-      ?? arabicVoices.find((item) => item.lang.toLowerCase().startsWith('ar-sa')) ?? arabicVoices[0]
-    if (voice) utterance.voice = voice
+    const arabicVoices = voices.filter((voice) => /^ar([-_]|$)/i.test(voice.lang) && !/espeak|mbrola|festival/i.test(voice.name))
+    const voiceNames = options.gender === 'female' ? /zariyah|salma|hoda|laila|zeina|fatima|mariam/i : /hamed|fahed|maged|tarik|naayf|majed/i
+    const score = (v: SpeechSynthesisVoice) => (voiceNames.test(v.name) ? 50 : 0) +
+      (/natural|neural|premium|enhanced|google/i.test(v.name) ? 40 : 0) +
+      (/^ar[-_]sa/i.test(v.lang) ? 20 : 0)
+    const voice = arabicVoices.sort((a, b) => score(b) - score(a))[0]
+    if (voice) {
+      utterance.voice = voice
+      utterance.lang = voice.lang
+    }
     // An empty list can still support lang-based synthesis; never force an English voice.
     if (voices.length && !voice) {
       finish('Suara bahasa Arab belum tersedia di perangkat ini. Tambahkan suara Arab di pengaturan perangkat atau gunakan browser dengan suara Arab.')

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Wawancara bahasa Arab · KUBA</title>
+    <link rel="stylesheet" href="interview.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <button class="round" id="back" aria-label="Keluar dari wawancara">
+          <svg
+            width="23"
+            height="23"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="m11 5-7 7 7 7M4 12h16" />
+          </svg>
+        </button>
+        <div>
+          <b id="unit"></b><span id="subject"></span
+          ><progress id="progress" max="3" value="1" aria-label="Progres wawancara"></progress>
+        </div>
+        <b id="number"></b>
+      </header>
+      <section id="session">
+        <div class="stage" id="stage">
+          <img id="portrait" alt="" />
+          <video id="tutor" preload="auto" playsinline muted loop aria-hidden="true"></video>
+          <video id="listener" preload="auto" playsinline muted loop aria-hidden="true"></video>
+          <div class="badge"><i></i><span id="teacher"></span></div>
+          <button class="round" id="motion" aria-label="Jeda animasi">Ⅱ</button>
+          <div class="voice" id="status" role="status">Siap bertanya</div>
+        </div>
+        <section id="question" aria-label="Teks pertanyaan">
+          <h1 lang="ar" dir="rtl" id="arab"></h1>
+          <p id="meaning"></p>
+          <div class="line">
+            <button id="listen" class="small">Dengarkan</button>
+            <span class="aiLabel">Audio AI</span>
+            <details id="settings">
+              <summary>Atur suara</summary>
+              <div class="settingsPanel">
+                <select id="voiceChoice" aria-label="Suara Arab"></select>
+                <select id="pace" aria-label="Tempo suara">
+                  <option value="normal">Tempo biasa</option>
+                  <option value="slow">Lebih pelan</option>
+                </select>
+                <small
+                  >Suara tutor sudah tersedia di website. Pilihan suara perangkat bersifat opsional dan
+                  dapat memakai layanan daring.</small
+                >
+              </div>
+            </details>
+          </div>
+          <small id="voiceInfo" role="status"></small>
+        </section>
+        <div class="cast" role="group" aria-label="Pilih tutor">
+          <button id="rasyid" aria-pressed="false"><img src="cast/rasyid-card.jpg" alt="" />Rasyid</button
+          ><button id="faris" aria-pressed="false"><img src="cast/faris-card.jpg" alt="" />Faris</button
+          ><button id="maryam" aria-pressed="false"><img src="cast/maryam-card.jpg" alt="" />Maryam</button>
+        </div>
+        <div id="dialogTools" hidden>
+          <div class="modeRow">
+            <b id="dialogMode">Obrolan terpandu</b
+            ><label><input type="checkbox" id="instant" checked /> Balas otomatis</label>
+          </div>
+          <label id="freeLabel"><input type="checkbox" id="handsFree" /> Bebas tangan</label>
+          <small id="freeNote" hidden
+            >Tekan Rekam jawaban untuk memulai. Mikrofon akan aktif lagi setelah tutor selesai. Hilangkan
+            centang untuk berhenti.</small
+          >
+          <div id="aiOption" hidden>
+            <label><input type="checkbox" id="liveAI" /> Gunakan AI KUBA</label>
+            <small
+              >Jika aktif, teks percakapan dikirim ke layanan AI KUBA untuk membuat balasan. Suara AI
+              dinamis memuat sekitar 33 MB saat pertama digunakan. Hindari data pribadi.</small
+            >
+          </div>
+          <details id="history" hidden>
+            <summary id="summaryLine"></summary>
+            <div id="historyRows"></div>
+            <button class="small" id="correctLast">Perbaiki jawaban terakhir</button>
+          </details>
+        </div>
+        <div id="waiting" role="status" hidden>Tutor sedang menyiapkan tanggapan…</div>
+        <div id="checkpoint" hidden>
+          <button class="primary" id="keepGoing">Lanjut ngobrol</button
+          ><button id="evaluate" class="secondary">Lihat evaluasi</button>
+        </div>
+        <div id="recordControls">
+          <button id="record" class="primary">
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="9" y="2" width="6" height="13" rx="3" />
+              <path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8" /></svg
+            ><span id="recordLabel">Rekam jawaban</span>
+          </button>
+          <button class="plain" id="manual">Ketik jawaban</button>
+          <small id="privacy"
+            >Saat Balas otomatis aktif, jeda bicara mengakhiri rekaman dan transkrip langsung digunakan.
+            Maksimal 90 detik. Pengenalan suara browser dapat memproses audio secara daring. Rekaman sesi
+            hilang saat keluar.</small
+          >
+        </div>
+        <div id="editor" hidden>
+          <audio id="player" controls hidden></audio>
+          <label for="reply">Periksa transkrip Arab</label>
+          <textarea
+            id="reply"
+            dir="rtl"
+            lang="ar"
+            maxlength="1200"
+            rows="2"
+            placeholder="اُكْتُبْ إِجَابَتَكَ هُنَا"
+          ></textarea>
+          <small id="source"></small>
+          <button id="transcribe" class="small" hidden>Kirim rekaman untuk transkripsi AI</button>
+          <div class="actions">
+            <button id="retry" class="secondary">Rekam ulang</button
+            ><button class="primary" id="accept">Lanjut</button>
+          </div>
+        </div>
+        <div id="notice" role="status"></div>
+      </section>
+      <section id="results" hidden></section>
+    </main>
+    <dialog id="confirm">
+      <h2>Keluar dari wawancara?</h2>
+      <p>Rekaman dan transkrip sesi ini akan dihapus dari halaman.</p>
+      <div class="actions">
+        <button class="secondary" id="exit">Keluar</button
+        ><button class="primary" id="stay">Lanjutkan</button>
+      </div>
+    </dialog>
+    <script src="curriculum.js"></script>
+    <script src="speech/catalog.js"></script>
+    <script src="speech/dialogue.js"></script>
+    <script src="conversation.js"></script>
+    <script src="review.js"></script>
+    <script src="voice-engine/play.js"></script>
+    <script src="interview.js"></script>
+  </body>
+</html>

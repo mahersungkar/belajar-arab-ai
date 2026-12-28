@@ -80,7 +80,7 @@ export default function CallLobby({
                 type="button"
                 disabled={!unlocked}
                 onClick={() => onSelectScenario(item)}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold transition disabled:opacity-40 ${
+                className={`inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition disabled:opacity-40 ${
                   active
                     ? 'bg-white text-[#0b0d12]'
                     : 'border border-white/10 bg-white/[0.05] text-[#cbd2df] hover:bg-white/10'

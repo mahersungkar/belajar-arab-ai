@@ -26,14 +26,14 @@ export default function BottomNav() {
             key={href}
             href={href}
             aria-current={active ? 'page' : undefined}
-            className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-[22px] py-2 transition-all duration-200 ${
+            className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-[22px] min-h-[52px] py-2 transition-all duration-200 ${
               active
                 ? 'bg-white/[0.11] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
                 : 'text-[#7e8596] hover:bg-white/[0.04] hover:text-white/85'
             }`}
           >
             <Icon size={18} strokeWidth={active ? 2.25 : 1.75} />
-            <span className={`truncate text-[10px] ${active ? 'font-bold' : 'font-medium'}`}>
+            <span className={`truncate text-[11px] ${active ? 'font-bold' : 'font-medium'}`}>
               {label}
             </span>
           </Link>

@@ -109,7 +109,7 @@ body {
   border-color: #d4a259 !important;
 }
 
-.kuba-phone [class~="bg-white"] {
+.kuba-phone [class~="bg-white"]:not([class~="text-[#0b0d12]"]) {
   background-color: #141720 !important;
 }
 
@@ -265,4 +265,10 @@ body {
   .orb-breath,
   .wave-bar,
   .soft-spin { animation: none; }
+}
+
+/* Ponsel: cegah zoom otomatis iOS pada isian, ketukan tanpa jeda. */
+@media (pointer: coarse) {
+  input, textarea, select { font-size: max(16px, 1em) !important; }
+  button, a, summary, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 }
